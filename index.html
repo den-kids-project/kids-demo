@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Кмітлива дитина — твій вибір</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-light: #e8f5e0;
+    --green-mid: #7bc67e;
+    --green-dark: #2e7d32;
+    --green-text: #1b5e20;
+    --red-light: #fdecea;
+    --red-mid: #e57373;
+    --red-dark: #c62828;
+    --red-text: #7f0000;
+    --amber-light: #fff8e1;
+    --amber-mid: #ffca28;
+    --amber-dark: #f57f17;
+    --amber-text: #6d4c00;
+    --bg: #f7f3ee;
+    --card: #ffffff;
+    --text: #1a1a1a;
+    --muted: #6b6560;
+    --border: rgba(0,0,0,0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+  }
+
+  body {
+    font-family: 'Nunito Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+  }
+
+  h1, h2, h3, .label-big {
+    font-family: 'Nunito', sans-serif;
+  }
+
+  .container {
+    max-width: 560px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+  }
+  .header-label {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    background: #fff3cd;
+    color: var(--amber-dark);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-size: clamp(26px, 5vw, 36px);
+    font-weight: 900;
+    line-height: 1.2;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .header p {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 12px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+  .stat-icon { font-size: 20px; margin-bottom: 4px; }
+  .stat-label { font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+  .stat-value { font-family: 'Nunito', sans-serif; font-size: 18px; font-weight: 900; }
+  .stat-value.green { color: var(--green-dark); }
+  .stat-value.amber { color: var(--amber-dark); }
+  .stat-value.red { color: var(--red-dark); }
+
+  /* Progress */
+  .progress-wrap { margin-bottom: 20px; }
+  .progress-top { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+  .progress-track { height: 6px; background: rgba(0,0,0,0.08); border-radius: 3px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg, var(--green-mid), var(--green-dark)); transition: width 0.5s cubic-bezier(0.4,0,0.2,1); }
+
+  /* Warning strip */
+  .warning-strip {
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    animation: slideIn 0.3s ease;
+  }
+  .warning-strip.lvl1 { background: var(--amber-light); color: var(--amber-text); border: 1px solid #ffca28; }
+  .warning-strip.lvl2 { background: #fff0e0; color: #7d3200; border: 1px solid #ff8f00; }
+  .warning-strip.lvl3 { background: var(--red-light); color: var(--red-text); border: 1px solid var(--red-mid); }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.35s ease;
+  }
+
+  .scene-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .scene-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--green-mid);
+  }
+
+  .situation-text {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text);
+  }
+
+  .question-text {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 14px;
+  }
+
+  .choices { display: flex; flex-direction: column; gap: 10px; }
+
+  .choice-btn {
+    background: #f9f7f4;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-family: 'Nunito Sans', sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+    text-align: left;
+    line-height: 1.5;
+    transition: all 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .choice-btn:hover {
+    background: #eef6e8;
+    border-color: var(--green-mid);
+    transform: translateY(-1px);
+  }
+  .choice-btn:active { transform: scale(0.98); }
+
+  /* Outcome */
+  .outcome-card {
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 14px;
+    animation: fadeUp 0.35s ease;
+  }
+  .outcome-card.good { background: var(--green-light); border: 1.5px solid var(--green-mid); }
+  .outcome-card.warn { background: var(--amber-light); border: 1.5px solid var(--amber-mid); }
+  .outcome-card.bad { background: var(--red-light); border: 1.5px solid var(--red-mid); }
+
+  .outcome-emoji { font-size: 28px; margin-bottom: 8px; }
+  .outcome-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .outcome-card.good .outcome-title { color: var(--green-text); }
+  .outcome-card.warn .outcome-title { color: var(--amber-text); }
+  .outcome-card.bad .outcome-title { color: var(--red-text); }
+  .outcome-desc { font-size: 14px; line-height: 1.7; }
+  .outcome-card.good .outcome-desc { color: #2e5c2e; }
+  .outcome-card.warn .outcome-desc { color: var(--amber-text); }
+  .outcome-card.bad .outcome-desc { color: var(--red-dark); }
+
+  /* Nav buttons */
+  .nav-row { display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .btn {
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    border-radius: var(--radius-sm);
+    padding: 11px 20px;
+    cursor: pointer;
+    border: 1.5px solid;
+    transition: all 0.18s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--green-dark); color: #fff; border-color: var(--green-dark); }
+  .btn-primary:hover { background: var(--green-text); }
+  .btn-ghost { background: transparent; color: var(--muted); border-color: var(--border); }
+  .btn-ghost:hover { background: rgba(0,0,0,0.04); }
+
+  /* Final */
+  .final-badge {
+    display: inline-block;
+    font-family: 'Nunito', sans-serif;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .final-badge.good { background: var(--green-light); color: var(--green-text); }
+  .final-badge.warn { background: var(--amber-light); color: var(--amber-text); }
+  .final-badge.bad { background: var(--red-light); color: var(--red-text); }
+
+  .final-title {
+    font-family: 'Nunito', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 10px;
+  }
+  .final-story {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  .reflect {
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+  .reflect.good { background: var(--green-light); color: var(--green-text); border-color: var(--green-dark); }
+  .reflect.bad { background: var(--red-light); color: var(--red-text); border-color: var(--red-dark); }
+  .reflect.warn { background: var(--amber-light); color: var(--amber-text); border-color: var(--amber-dark); }
+
+  /* Scenario select screen */
+  .scenario-grid { display: flex; flex-direction: column; gap: 12px; margin-top: 8px; }
+  .scenario-card {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.18s;
+  }
+  .scenario-card:hover { border-color: var(--green-mid); background: #f4fbf0; transform: translateY(-1px); }
+  .scenario-card:active { transform: scale(0.98); }
+  .scenario-icon { font-size: 28px; flex-shrink: 0; }
+  .scenario-name {
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 2px;
+  }
+  .scenario-desc { font-size: 13px; color: var(--muted); }
+  .scenario-done { margin-left: auto; flex-shrink: 0; }
+  .done-badge { background: var(--green-light); color: var(--green-dark); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; white-space: nowrap; }
+  .locked-badge { background: #f0ede8; color: var(--muted); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 20px; }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Score summary on scenario screen */
+  .score-summary {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+  }
+  .score-big { font-family: 'Nunito', sans-serif; font-size: 36px; font-weight: 900; line-height: 1; }
+  .score-big.green { color: var(--green-dark); }
+  .score-big.amber { color: var(--amber-dark); }
+  .score-big.red { color: var(--red-dark); }
+  .score-info { flex: 1; }
+  .score-title { font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 800; margin-bottom: 2px; }
+  .score-sub { font-size: 13px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="header-label">🎮 Твій вибір — твоє життя</div>
+    <h1>Кмітлива дитина або ні?</h1>
+    <p>Роби вибори і дивись що відбувається насправді</p>
+  </div>
+  <div id="app"></div>
+</div>
+
+<script>
+const SCENARIOS = [
+  {
+    id: 'polish',
+    name: 'Урок польської',
+    icon: '🇵🇱',
+    desc: 'Онлайн заняття з репетитором Анею',
+    steps: [
+      {
+        id: 'homework',
+        situation: 'Завтра урок польської з репетитором Анею о 16:00. Мама вранці нагадала: «Зроби домашку — повтори слова і виконай вправу в зошиті».',
+        question: 'Що ти робиш?',
+        choices: [
+          { text: '📖 Сідаю і роблю домашку — повторюю слова, виконую вправу', good: true },
+          { text: '🎮 Відкладу на потім, зараз пограю в Roblox', good: false },
+        ]
+      },
+      {
+        id: 'lesson_start',
+        situation: 'Урок розпочався. Аня вітається у Zoom і каже: «Максе, відкрий зошит — зараз повторимо минулу тему».',
+        question: 'Що ти робиш?',
+        choices: [
+          { text: '📓 Відкриваю зошит і слухаю Аню уважно', good: true },
+          { text: '🕹️ Клікаю мінімізувати Zoom — відкрию гру «на одну хвилинку»', good: false },
+        ]
+      },
+      {
+        id: 'distraction',
+        situation: 'Аня пояснює нові польські слова. У тебе на другій вкладці відкрито YouTube із улюбленим відео.',
+        question: 'Що ти робиш?',
+        choices: [
+          { text: '❌ Закриваю вкладку з YouTube — зосереджуюсь на уроці', good: true },
+          { text: '👀 Краєм ока поглядаю на відео, поки Аня не дивиться', good: false },
+        ]
+      },
+      {
+        id: 'task',
+        situation: 'Аня дає завдання: скласти 3 речення польською мовою про свій день. Відкрити Google Translate дуже легко.',
+        question: 'Як ти виконуєш завдання?',
+        choices: [
+          { text: '🧠 Думаю сам і пишу своїми словами — нехай із помилками', good: true },
+          { text: '🔍 Гуглю готовий переклад і просто читаю вголос', good: false },
+        ]
+      },
+    ],
+    outcomes: {
+      homework: {
+        good: { emoji: '✅', title: 'Готовий до уроку!', desc: 'Аня запитала домашку — ти відкрив зошит і показав. Вона посміхнулась: «Молодець, бачу що готувався!» Урок розпочався в хорошому настрої — ні для тебе, ні для мами жодного стресу.' },
+        bad: { emoji: '😬', title: 'Домашка не зроблена', desc: 'Аня запитала домашку. Ти затнувся. Мама, яка сиділа поруч, почула і нахмурилась. Перше зауваження ще до початку уроку.' }
+      },
+      lesson_start: {
+        good: { emoji: '🎯', title: 'Урок іде добре', desc: 'Ти уважний із першої хвилини. Аня пояснює нові слова — ти їх чуєш, повторюєш, запам\'ятовуєш. Мама бачить, що все нормально, і йде займатись своїми справами.' },
+        bad: { emoji: '😤', title: 'Мама зайшла в кімнату', desc: 'Мама побачила, що ти зник із Zoom і відкрив гру. Вона зайшла, виключила гру і сіла поруч — тепер буде контролювати кожну хвилину. Перше усне зауваження.' }
+      },
+      distraction: {
+        good: { emoji: '🧠', title: 'Слова осідають в голові', desc: 'Ти зосереджений — чуєш вимову, повторюєш, запам\'ятовуєш. Після уроку ці слова залишаться в пам\'яті без зубріння. Аня задоволена.' },
+        bad: { emoji: '😒', title: 'Аня зупинилась', desc: 'Аня побачила, що ти дивишся вбік. Вона зупинила пояснення і сказала: «Максе, ти тут чи ні?» Мама, яка сиділа поруч, знову зробила зауваження.' }
+      },
+      task: {
+        good: { emoji: '💪', title: 'Це і є навчання!', desc: 'Ти склав речення сам — із помилками, але Аня їх виправила і пояснила чому так. Саме так і вчать мову. Аня похвалила тебе при мамі. Мама теж задоволена.' },
+        bad: { emoji: '🙈', title: 'Аня все зрозуміла', desc: 'Речення були занадто складні для твого рівня. Аня зупинилась: «Максе, це твої слова чи з перекладача?» Усі все зрозуміли. Нічого не навчився — і ще й незручно.' }
+      }
+    }
+  }
+];
+
+const STATE = {
+  screen: 'menu',
+  scenario: null,
+  step: 0,
+  badCount: 0,
+  goodCount: 0,
+  gadgetMinutes: 60,
+  reprimands: 0,
+  showOutcome: false,
+  lastChoice: null,
+  completed: {},
+};
+
+function getGadgetColor() {
+  if (STATE.gadgetMinutes >= 50) return 'green';
+  if (STATE.gadgetMinutes >= 30) return 'amber';
+  return 'red';
+}
+
+function getWarningHTML() {
+  const lvl = STATE.reprimands;
+  if (lvl === 0) return '';
+  const msgs = [
+    '',
+    '⚠️ Перше усне зауваження від мами',
+    '⚠️ Повторне зауваження — мама вже розлючена',
+    '🚫 Регулярна погана поведінка — далі йдуть справжні обмеження',
+  ];
+  const classes = ['', 'lvl1', 'lvl2', 'lvl3'];
+  const cls = classes[Math.min(lvl, 3)];
+  const msg = msgs[Math.min(lvl, 3)];
+  return `<div class="warning-strip ${cls}">${msg}</div>`;
+}
+
+function statsHTML() {
+  const sc = STATE.scenario;
+  const totalSteps = sc ? sc.steps.length : 4;
+  const knowledgePct = Math.round((STATE.goodCount / totalSteps) * 100);
+  const moodMap = [['😊 Чудовий','green'], ['😐 Нейтральний','amber'], ['😠 Поганий','red']];
+  const mood = STATE.badCount === 0 ? moodMap[0] : STATE.badCount <= 1 ? moodMap[1] : moodMap[2];
+  return `
+    <div class="stats-bar">
+      <div class="stat">
+        <div class="stat-icon">🎮</div>
+        <div class="stat-label">Гаджети</div>
+        <div class="stat-value ${getGadgetColor()}">${STATE.gadgetMinutes} хв</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">🧠</div>
+        <div class="stat-label">Засвоєно</div>
+        <div class="stat-value ${knowledgePct >= 75 ? 'green' : knowledgePct >= 50 ? 'amber' : 'red'}">${knowledgePct}%</div>
+      </div>
+      <div class="stat">
+        <div class="stat-icon">👩‍🏫</div>
+        <div class="stat-label">Настрій Ані</div>
+        <div class="stat-value ${mood[1]}" style="font-size:13px;line-height:1.4">${mood[0]}</div>
+      </div>
+    </div>
+  `;
+}
+
+function renderMenu() {
+  const completedCount = Object.keys(STATE.completed).length;
+  const totalGood = Object.values(STATE.completed).reduce((a,b) => a + (b.good || 0), 0);
+  const totalAll = Object.values(STATE.completed).reduce((a,b) => a + (b.total || 0), 0);
+
+  let scoreHTML = '';
+  if (completedCount > 0) {
+    const pct = Math.round((totalGood / totalAll) * 100);
+    const cls = pct >= 75 ? 'green' : pct >= 50 ? 'amber' : 'red';
+    const label = pct >= 75 ? 'Кмітлива дитина!' : pct >= 50 ? 'Є над чим працювати' : 'Неслухняна дитина';
+    scoreHTML = `
+      <div class="score-summary">
+        <div class="score-big ${cls}">${pct}%</div>
+        <div class="score-info">
+          <div class="score-title">${label}</div>
+          <div class="score-sub">Правильних виборів: ${totalGood} з ${totalAll}</div>
+        </div>
+      </div>
+    `;
+  }
+
+  const scenariosHTML = SCENARIOS.map(sc => {
+    const done = STATE.completed[sc.id];
+    const badgeHTML = done
+      ? `<div class="scenario-done"><div class="done-badge">✓ Пройдено</div></div>`
+      : '';
+    return `
+      <div class="scenario-card" onclick="startScenario('${sc.id}')">
+        <div class="scenario-icon">${sc.icon}</div>
+        <div>
+          <div class="scenario-name">${sc.name}</div>
+          <div class="scenario-desc">${sc.desc}</div>
+        </div>
+        ${badgeHTML}
+      </div>
+    `;
+  }).join('');
+
+  document.getElementById('app').innerHTML = `
+    <div class="card" style="animation: fadeUp 0.4s ease;">
+      <div class="scene-tag"><div class="scene-dot"></div>Вибери сценарій</div>
+      ${scoreHTML}
+      <div class="scenario-grid">${scenariosHTML}</div>
+    </div>
+  `;
+}
+
+function startScenario(id) {
+  STATE.scenario = SCENARIOS.find(s => s.id === id);
+  STATE.step = 0;
+  STATE.badCount = 0;
+  STATE.goodCount = 0;
+  STATE.gadgetMinutes = 60;
+  STATE.reprimands = 0;
+  STATE.showOutcome = false;
+  STATE.lastChoice = null;
+  STATE.screen = 'play';
+  render();
+}
+
+function renderPlay() {
+  const sc = STATE.scenario;
+  const steps = sc.steps;
+  const totalSteps = steps.length;
+
+  if (STATE.step >= totalSteps) {
+    renderFinal();
+    return;
+  }
+
+  const s = steps[STATE.step];
+  const pct = Math.round((STATE.step / totalSteps) * 100);
+
+  if (STATE.showOutcome) {
+    const choiceGood = STATE.lastChoice;
+    const outcomeKey = s.id;
+    const outcome = sc.outcomes[outcomeKey];
+    const o = choiceGood ? outcome.good : outcome.bad;
+    const cls = choiceGood ? 'good' : (STATE.reprimands >= 3 ? 'bad' : 'warn');
+    const isLast = STATE.step + 1 >= totalSteps;
+    const nextLabel = isLast ? 'Побачити підсумок →' : 'Далі →';
+
+    document.getElementById('app').innerHTML = `
+      ${statsHTML()}
+      <div class="progress-wrap">
+        <div class="progress-top"><span>Крок ${STATE.step + 1} з ${totalSteps}</span><span>${pct}%</span></div>
+        <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>
+      ${getWarningHTML()}
+      <div class="outcome-card ${cls}">
+        <div class="outcome-emoji">${o.emoji}</div>
+        <div class="outcome-title">${o.title}</div>
+        <div class="outcome-desc">${o.desc}</div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="nextStep()">${nextLabel}</button>
+        <button class="btn btn-ghost" onclick="goMenu()">← Меню</button>
+      </div>
+    `;
+    return;
+  }
+
+  const choicesHTML = s.choices.map((c, i) =>
+    `<button class="choice-btn" onclick="choose(${i})">${c.text}</button>`
+  ).join('');
+
+  document.getElementById('app').innerHTML = `
+    ${statsHTML()}
+    <div class="progress-wrap">
+      <div class="progress-top"><span>Крок ${STATE.step + 1} з ${totalSteps}</span><span>${pct}%</span></div>
+      <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+    </div>
+    ${getWarningHTML()}
+    <div class="card">
+      <div class="scene-tag"><div class="scene-dot"></div>${sc.name}</div>
+      <p class="situation-text">${s.situation}</p>
+    </div>
+    <div class="card">
+      <p class="question-text">${s.question}</p>
+      <div class="choices">${choicesHTML}</div>
+    </div>
+    <div class="nav-row">
+      <button class="btn btn-ghost" onclick="goMenu()">← Меню</button>
+    </div>
+  `;
+}
+
+function choose(idx) {
+  const sc = STATE.scenario;
+  const s = sc.steps[STATE.step];
+  const choice = s.choices[idx];
+  const isGood = choice.good;
+
+  STATE.lastChoice = isGood;
+
+  if (isGood) {
+    STATE.goodCount++;
+    STATE.gadgetMinutes = Math.min(90, STATE.gadgetMinutes + 10);
+  } else {
+    STATE.badCount++;
+    STATE.reprimands++;
+    const cut = STATE.reprimands >= 3 ? 30 : STATE.reprimands === 2 ? 15 : 5;
+    STATE.gadgetMinutes = Math.max(0, STATE.gadgetMinutes - cut);
+  }
+
+  STATE.showOutcome = true;
+  render();
+}
+
+function nextStep() {
+  STATE.step++;
+  STATE.showOutcome = false;
+  STATE.lastChoice = null;
+  render();
+}
+
+function renderFinal() {
+  const sc = STATE.scenario;
+  const totalSteps = sc.steps.length;
+  const isGood = STATE.goodCount >= Math.ceil(totalSteps * 0.75);
+  const isMixed = !isGood && STATE.goodCount >= Math.ceil(totalSteps * 0.5);
+
+  STATE.completed[sc.id] = { good: STATE.goodCount, total: totalSteps };
+
+  let badge, title, story, reflect, reflectClass;
+
+  if (isGood) {
+    badge = `<div class="final-badge good">🏆 Кмітлива дитина</div>`;
+    title = 'Відмінний урок!';
+    story = `Аня записала у щоденник: <em>«Макс сьогодні дуже старався — уважний, виконав завдання самостійно. Відмінний урок, прогрес є!»</em><br><br>Мама прочитала і посміхнулась. Ввечері сказала: «Ти добре попрацював — сьогодні можеш грати на 30 хвилин довше. Без питань».`;
+    reflect = `Кмітлива дитина розуміє: коли ти робиш все правильно — батьки не витрачають нерви і із задоволенням дають тобі більше того, чого ти хочеш. Це не нагорода. Це просто логіка.`;
+    reflectClass = 'good';
+  } else if (isMixed) {
+    badge = `<div class="final-badge warn">🤷 Десь посередині</div>`;
+    title = 'Урок пройшов так собі';
+    story = `Аня написала: <em>«Макс іноді відволікається, але є моменти коли добре працює. Треба більше сконцентрованості».</em><br><br>Мама нічого особливого не сказала, але ввечері обрізала час на гаджети на 20 хвилин — «бо міг би краще, сам знаєш».`;
+    reflect = `Навіть часткова погана поведінка коштує тобі часу і задоволень. І ти сам знав, де міг зробити краще.`;
+    reflectClass = 'warn';
+  } else {
+    badge = `<div class="final-badge bad">😔 Неслухняна дитина</div>`;
+    title = 'Урок провалився';
+    story = `Аня написала у щоденник: <em>«На жаль, Макс сьогодні постійно відволікався — гра, YouTube, Google замість роботи. Матеріал не засвоєний».</em><br><br>Мама прочитала. Без слів забрала планшет на 3 дні. Кишенькові гроші цього тижня — теж ні. Гроші підуть тому хто вчиться.`;
+    reflect = `Неслухняна дитина витрачає той самий час на урок — але нічому не вчиться і ще й губить те, що мала. Гаджети, гроші, довіру.`;
+    reflectClass = 'bad';
+  }
+
+  const knowledgePct = Math.round((STATE.goodCount / totalSteps) * 100);
+
+  document.getElementById('app').innerHTML = `
+    ${statsHTML()}
+    <div class="progress-wrap">
+      <div class="progress-track"><div class="progress-fill" style="width:100%"></div></div>
+    </div>
+    <div class="card">
+      ${badge}
+      <h2 class="final-title">${title}</h2>
+      <p class="final-story">${story}</p>
+      <div class="reflect ${reflectClass}">${reflect}</div>
+      <div class="nav-row">
+        <button class="btn btn-primary" onclick="goMenu()">← Всі сценарії</button>
+        <button class="btn btn-ghost" onclick="startScenario('${sc.id}')">↩ Спробувати знову</button>
+      </div>
+    </div>
+  `;
+}
+
+function goMenu() {
+  STATE.screen = 'menu';
+  render();
+}
+
+function render() {
+  if (STATE.screen === 'menu') renderMenu();
+  else renderPlay();
+}
+
+render();
+</script>
+</body>
+</html>
